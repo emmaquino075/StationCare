@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Login | StationCare</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h2>StationCare</h2>
+
+        <button type="button" id="menu-toggle"
+                aria-controls="main-nav"
+                aria-expanded="false">
+            ☰ Menu
+        </button>
+
+        <nav id="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="index.html#how-it-works">How It Works</a>
+            <a href="report.html">Report an Issue</a>
+            <a href="track.html">Track a Report</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="login-intro">
+            <h1>Administrator Login</h1>
+
+            <p>
+                Access the demonstration administrator
+                area of StationCare.
+            </p>
+        </section>
+
+        <section id="login-section">
+
+            <div id="login-box">
+
+                <h2>Welcome Back</h2>
+
+                <p>
+                    Enter your administrator credentials
+                    to continue.
+                </p>
+
+                <form id="admin-login-form">
+
+                    <label for="admin-username">
+                        Username *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="admin-username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <label for="admin-password">
+                        Password *
+                    </label>
+
+                    <input
+                        type="password"
+                        id="admin-password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="button" id="admin-login-button">
+                        Login
+                    </button>
+
+                    <a href="dashboard.html">View Demonstration Dashboard</a>
+
+                    <p id="login-feedback" role="status"></p>
+
+                </form>
+
+                <div id="login-notice">
+
+                    <h3>Important Notice</h3>
+
+                    <p>
+                        This is an academic demonstration
+                        of an administrator login interface.
+                    </p>
+
+                    <p>
+                        No actual administrator accounts
+                        or secure authentication system
+                        are connected to this page.
+                        Do not enter real passwords.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="login-help">
+
+            <h2>Not an Administrator?</h2>
+
+            <p>
+                You do not need an administrator
+                account to submit or track
+                a demonstration report.
+            </p>
+
+            <a href="report.html">Report an Issue</a>
+
+            <a href="track.html">Track a Report</a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <h3>StationCare</h3>
+
+        <p>Report. Track. Improve.</p>
+
+        <p>
+            StationCare is an academic prototype
+            and not an official MRT-3 reporting service.
+        </p>
+
+        <nav aria-label="Footer navigation">
+            <a href="about.html">About</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </nav>
+
+        <p>
+            &copy; 2026 StationCare.
+            Web Development Academic Project.
+        </p>
+
+    </footer>
+
+    
+<script src="script.js"></script>
+
+<script>
+    const loginButton = document.getElementById("admin-login-button");
+
+    loginButton.addEventListener("click", function () {
+
+        const username = document.getElementById("admin-username").value.trim();
+        const password = document.getElementById("admin-password").value;
+        const feedback = document.getElementById("login-feedback");
+
+        if (username === "emmaquino04" && password === "admin123") {
+
+            sessionStorage.setItem("stationcareDemoAdmin", "true");
+
+            window.location.href = "dashboard.html";
+
+        } else {
+
+            feedback.textContent = "Incorrect username or password.";
+            feedback.style.color = "#B91C1C";
+
+        }
+
+    });
+</script>
+
+</body>
+</html>
+
+
+</body>
+</html>

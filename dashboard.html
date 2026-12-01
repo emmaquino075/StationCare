@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Dashboard | StationCare</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h2>StationCare</h2>
+
+        <button type="button" id="menu-toggle"
+                aria-controls="main-nav"
+                aria-expanded="false">
+            ☰ Menu
+        </button>
+
+        <nav id="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="index.html#how-it-works">How It Works</a>
+            <a href="report.html">Report an Issue</a>
+            <a href="track.html">Track a Report</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="dashboard-intro">
+            <h1>Administrator Dashboard</h1>
+
+            <p>
+                View and manage demonstration
+                MRT-3 station facility reports.
+            </p>
+
+            <button type="button" id="admin-logout">
+                Log Out
+            </button>
+
+        </section>
+
+        <section id="dashboard-overview">
+
+            <h2>Report Overview</h2>
+
+            <p>
+                Summary of station facility
+                reports saved in this browser.
+            </p>
+
+            <div class="dashboard-stats">
+
+                <article class="dashboard-stat-card">
+                    <h3>Total Reports</h3>
+                    <p id="dashboard-total">0</p>
+                </article>
+
+                <article class="dashboard-stat-card">
+                    <h3>Submitted</h3>
+                    <p id="dashboard-submitted">0</p>
+                </article>
+
+                <article class="dashboard-stat-card">
+                    <h3>Under Review</h3>
+                    <p id="dashboard-review">0</p>
+                </article>
+
+                <article class="dashboard-stat-card">
+                    <h3>In Progress</h3>
+                    <p id="dashboard-progress">0</p>
+                </article>
+
+                <article class="dashboard-stat-card">
+                    <h3>Resolved</h3>
+                    <p id="dashboard-resolved">0</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="dashboard-reports">
+
+            <h2>Submitted Station Facility Reports</h2>
+
+            <p>
+                View reports submitted through
+                StationCare's demonstration reporting form.
+            </p>
+
+            
+<div id="dashboard-filters">
+
+    <div class="dashboard-filter-field">
+
+        <label for="dashboard-status-filter">
+            Filter by Report Status
+        </label>
+
+        <select id="dashboard-status-filter">
+            <option value="all">All Reports</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Received">Received</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Assigned">Assigned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Duplicate">Duplicate</option>
+            <option value="Requires More Information">
+                Requires More Information
+            </option>
+        </select>
+
+    </div>
+
+
+  <div class="dashboard-filter-field">
+
+      <label for="dashboard-search">
+          Search Reports
+      </label>
+
+      <input
+          type="search"
+          id="dashboard-search"
+          placeholder="Search by reference, title, station, or category"
+          autocomplete="off"
+      >
+
+  </div>
+
+        <div class="dashboard-filter-field">
+            <label for="dashboard-sort">
+                Sort Reports By
+            </label>
+
+            <select id="dashboard-sort">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="severity-high">Severity: High to Low</option>
+                <option value="severity-low">Severity: Low to High</option>
+                <option value="station">MRT-3 Station: A to Z</option>
+            </select>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+            <div class="dashboard-table-container">
+
+                <table id="dashboard-table">
+
+                    <thead>
+                        <tr>
+                            <th>Reference Number</th>
+                            <th>Report Title</th>
+                            <th>MRT-3 Station</th>
+                            <th>Category</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Date Observed</th>
+                            <th>Update Status</th>
+                            <th>View Details</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dashboard-report-rows">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="dashboard-empty">
+                No demonstration reports to display.
+            </p>
+
+
+<section id="dashboard-detail-panel" hidden>
+
+    <div class="dashboard-detail-heading">
+        <h3>Report Details</h3>
+
+        <button type="button" id="dashboard-detail-close">
+            Close
+        </button>
+    </div>
+
+    <h4 id="dashboard-detail-title"></h4>
+
+    <p>
+        <strong>Reference Number:</strong>
+        <span id="dashboard-detail-reference"></span>
+    </p>
+
+    <p>
+        <strong>Current Status:</strong>
+        <span id="dashboard-detail-status"></span>
+    </p>
+
+    <p>
+        <strong>Report Category:</strong>
+        <span id="dashboard-detail-category"></span>
+    </p>
+
+    <p>
+        <strong>MRT-3 Station:</strong>
+        <span id="dashboard-detail-station"></span>
+    </p>
+
+    <p>
+        <strong>Specific Station Area:</strong>
+        <span id="dashboard-detail-area"></span>
+    </p>
+
+    <p>
+        <strong>Severity:</strong>
+        <span id="dashboard-detail-severity"></span>
+    </p>
+
+    <p>
+        <strong>Date Observed:</strong>
+        <span id="dashboard-detail-date"></span>
+    </p>
+
+    <p>
+        <strong>Date Submitted:</strong>
+        <span id="dashboard-detail-submitted"></span>
+    </p>
+
+    <h4>Problem Description</h4>
+
+    <p id="dashboard-detail-description"></p>
+
+      <h4>Report Activity History</h4>
+
+      <ol id="dashboard-detail-history">
+      </ol>
+
+    <p class="dashboard-detail-notice">
+        This is a demonstration report stored locally
+        in the browser. No actual MRT-3 maintenance
+        action is associated with this record.
+    </p>
+
+</section>
+
+
+        </section>
+
+        <section id="dashboard-notice">
+
+            <h2>Demonstration Dashboard</h2>
+
+            <p>
+                This dashboard is part of an academic
+                website prototype.
+            </p>
+
+            <p>
+                It is not connected to MRT-3 or any
+                official maintenance management system.
+            </p>
+
+            <p>
+                Reports are stored locally in the browser,
+                and this page does not provide secure
+                administrator access.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <h3>StationCare</h3>
+
+        <p>Report. Track. Improve.</p>
+
+        <p>
+            StationCare is an academic prototype
+            and not an official MRT-3 reporting service.
+        </p>
+
+        <nav aria-label="Footer navigation">
+            <a href="about.html">About</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </nav>
+
+        <p>
+            &copy; 2026 StationCare.
+            Web Development Academic Project.
+        </p>
+
+    </footer>
+
+    
+<script src="script.js"></script>
+
+<script>
+    const logoutButton = document.getElementById("admin-logout");
+
+    if (logoutButton) {
+        logoutButton.addEventListener("click", function () {
+
+            sessionStorage.removeItem("stationcareDemoAdmin");
+
+            window.location.replace("login.html");
+
+        });
+    }
+</script>
+
+</body>
+</html>
+
+
+</body>
+</html>

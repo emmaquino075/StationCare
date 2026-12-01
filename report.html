@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF=8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ReportAn Issue | StationCare</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+
+<header class="site-header">
+    <h2>StationCare</h2>
+
+    <button type="button" id="menu-toggle"
+            aria-controls="main-nav"
+            aria-expanded="false">
+        ☰ Menu
+    </button>
+
+    <nav id="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="report.html">Report an Issue</a>
+        <a href="track.html">Track a Report</a>
+        <a href="faq.html">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+
+<main>
+
+  <section id="report-intro">
+    <h1>Report an Issue</h1>
+
+    <p>
+        Report MRT-3 station facility defects, 
+        equipment malfunctions, and maintenance
+        concerns using StationCare.
+    </p>
+  </section>
+
+  <section id="report-section">
+
+    <h2>Station Facility Report Form</h2>
+
+    <p>
+      Please provide the details of the
+      station facility problem you encountered.
+    </p>
+
+
+<!-- STATIONCARE REPORT FORM -->
+
+<form id="report-form">
+
+    <!-- SECTION 1: REPORT INFORMATION -->
+    <fieldset>
+        <legend>1. Report Information</legend>
+
+        <label for="category">Report Category *</label>
+        <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option value="tvm">Ticket Vending Machine Malfunction</option>
+            <option value="elevator">Elevator/Escalator Malfunction</option>
+            <option value="lighting">Lighting Problems</option>
+            <option value="signage">Damaged Signage</option>
+            <option value="other">Other Station Facility Problems</option>
+        </select>
+
+        <br><br>
+
+        <label for="title">Report Title *</label>
+        <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Enter report title"
+            minlength="5"
+            maxlength="100"
+            required
+        >
+
+        <br><br>
+
+        <label for="description">Problem Description *</label>
+        <textarea
+            id="description"
+            name="description"
+            rows="5"
+            placeholder="Describe the station problem"
+            minlength="20"
+            maxlength="1000"
+            required
+        ></textarea>
+
+        <br><br>
+
+        <label for="date">Date Observed *</label>
+        <input
+            type="date"
+            id="date"
+            name="date"
+            required
+        >
+
+        <br><br>
+
+        <label for="severity">Severity *</label>
+        <select id="severity" name="severity" required>
+            <option value="">Select severity</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+
+    </fieldset>
+
+    <!-- SECTION 2: LOCATION -->
+    <fieldset>
+        <legend>2. Location Details</legend>
+
+        <label for="station">MRT-3 Station *</label>
+        <select id="station" name="station" required>
+            <option value="">Select MRT-3 Station</option>
+            <option>North Avenue</option>
+            <option>Quezon Avenue</option>
+            <option>GMA-Kamuning</option>
+            <option>Araneta Center-Cubao</option>
+            <option>Santolan-Annapolis</option>
+            <option>Ortigas</option>
+            <option>Shaw Boulevard</option>
+            <option>Boni</option>
+            <option>Guadalupe</option>
+            <option>Buendia</option>
+            <option>Ayala</option>
+            <option>Magallanes</option>
+            <option>Taft Avenue</option>
+        </select>
+
+        <br><br>
+
+        <label for="area">
+            Specific Station Area / Landmark *
+        </label>
+        <input
+            type="text"
+            id="area"
+            name="area"
+            placeholder="e.g. Southbound Concourse"
+            minlength="3"
+            maxlength="100"
+            required
+        >
+
+    </fieldset>
+
+    <!-- SECTION 3: EVIDENCE -->
+    <fieldset>
+        <legend>3. Supporting Evidence</legend>
+
+        <label for="photo">Photo Evidence (Optional)</label>
+        <input
+            type="file"
+            id="photo"
+            name="photo"
+            accept=".jpg,.jpeg,.png"
+        >
+
+        <p>Accepted formats: JPG or PNG. Maximum 5 MB.</p>
+    </fieldset>
+
+    <!-- SECTION 4: REPORTER INFORMATION -->
+    <fieldset>
+        <legend>4. Reporter Information</legend>
+
+        <label>
+            <input
+                type="checkbox"
+                id="anonymous"
+                name="anonymous"
+            >
+            Submit Anonymously
+        </label>
+
+        <br><br>
+
+        <label for="fullname">Full Name (Optional)</label>
+        <input
+            type="text"
+            id="fullname"
+            name="fullname"
+            maxlength="80"
+            placeholder="Enter your full name"
+        >
+
+        <br><br>
+
+        <label for="email">Email Address (Optional)</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email address"
+        >
+
+    </fieldset>
+
+    <!-- SECTION 5: CONFIRMATION -->
+    <fieldset>
+        <legend>5. Confirmation</legend>
+
+        <label>
+            <input
+                type="checkbox"
+                id="privacy"
+                name="privacy"
+                required
+            >
+            I agree to the Privacy Policy.
+        </label>
+
+        <p>CAPTCHA / Anti-Spam Verification
+           (To be implemented)</p>
+
+        <!-- Error messages appear here later -->
+        <div id="error-message"></div>
+
+        <button type="button" id="submit-report">
+            Submit Report
+        </button>
+
+    </fieldset>
+
+</form>
+
+  </section>
+
+
+
+</main>
+
+<footer>
+  <h3>StationCare</h3>
+  <p>Report. Track. Improve.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

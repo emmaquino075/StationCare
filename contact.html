@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | StationCare</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h2>StationCare</h2>
+
+        <button type="button" id="menu-toggle"
+                aria-controls="main-nav"
+                aria-expanded="false">
+            ☰ Menu
+        </button>
+
+        <nav id="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="index.html#how-it-works">How It Works</a>
+            <a href="report.html">Report an Issue</a>
+            <a href="track.html">Track a Report</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="contact-intro">
+            <h1>Contact StationCare</h1>
+
+            <p>
+                Have questions or feedback about StationCare?
+                Learn how to reach out and find helpful information.
+            </p>
+        </section>
+
+        <section id="contact-page">
+
+            <div id="contact-information">
+
+                <h2>Get in Touch</h2>
+
+                <p>
+                    StationCare is an academic website prototype
+                    designed for reporting MRT-3 station facility
+                    and maintenance concerns.
+                </p>
+
+                <h3>General Inquiries</h3>
+
+                <p>
+                    You may use the demonstration contact form
+                    to see how inquiries could be submitted
+                    through StationCare.
+                </p>
+
+                <h3>Project Information</h3>
+
+                <p>
+                    Website Name: StationCare
+                </p>
+
+                <p>
+                    Project Type: Web Development Academic Project
+                </p>
+
+                <p>
+                    Focus: MRT-3 Station Facility Reporting
+                </p>
+
+                <h3>Important Notice</h3>
+
+                <p>
+                    StationCare is not affiliated with
+                    MRT-3 or the Department of Transportation.
+                    This website does not process actual
+                    maintenance complaints or emergencies.
+                </p>
+
+            </div>
+
+            <div id="contact-form-section">
+
+                <h2>Send an Inquiry</h2>
+
+                <p>
+                    This is a demonstration form.
+                    Messages are not sent to an actual recipient.
+                    Please use fictional information when testing.
+                </p>
+
+                <form id="contact-form">
+
+                    <label for="contact-name">
+                        Full Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contact-name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        maxlength="80"
+                        required
+                    >
+
+                    <label for="contact-email">
+                        Email Address *
+                    </label>
+
+                    <input
+                        type="email"
+                        id="contact-email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                    <label for="contact-subject">
+                        Subject *
+                    </label>
+
+                    <select
+                        id="contact-subject"
+                        name="subject"
+                        required
+                    >
+                        <option value="">Select a subject</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="technical">Website Technical Concern</option>
+                        <option value="feedback">Website Feedback</option>
+                        <option value="other">Other Inquiry</option>
+                    </select>
+
+                    <label for="contact-message">
+                        Message *
+                    </label>
+
+                    <textarea
+                        id="contact-message"
+                        name="message"
+                        rows="6"
+                        minlength="10"
+                        maxlength="1000"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="contact-submit">
+                        Send Message
+                    </button>
+
+                    <p id="contact-feedback" role="status"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <section id="contact-help">
+
+            <h2>Looking for Something Else?</h2>
+
+            <p>
+                Visit these pages for more information
+                about StationCare.
+            </p>
+
+            <div class="contact-help-links">
+
+                <a href="faq.html">
+                    Frequently Asked Questions
+                </a>
+
+                <a href="about.html">
+                    About StationCare
+                </a>
+
+                <a href="report.html">
+                    Report an Issue
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <h3>StationCare</h3>
+
+        <p>Report. Track. Improve.</p>
+
+        <p>
+            StationCare is an academic prototype
+            and not an official MRT-3 reporting service.
+        </p>
+
+        <nav aria-label="Footer navigation">
+            <a href="about.html">About</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </nav>
+
+        <p>
+            &copy; 2026 StationCare.
+            Web Development Academic Project.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

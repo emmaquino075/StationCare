@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Track a Report | StationCare</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <h2>StationCare</h2>
+
+    <button type="button" id="menu-toggle"
+            aria-controls="main-nav"
+            aria-expanded="false">
+        ☰ Menu
+    </button>
+
+    <nav id="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="report.html">Report an Issue</a>
+        <a href="track.html">Track a Report</a>
+        <a href="faq.html">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+    <main>
+
+        <section id="track-intro">
+            <h1>Track a Report</h1>
+
+            <p>
+                Monitor the progress of your submitted
+                MRT-3 station facility report.
+            </p>
+        </section>
+
+        <section id="track-section">
+
+            <h2>Search for Your Report</h2>
+
+            <p>
+                Enter the reference number and private
+                tracking code provided after submission.
+            </p>
+
+            <form id="tracking-form">
+
+                <label for="tracking-reference">
+                    Report Reference Number *
+                </label>
+
+                <input
+                    type="text"
+                    id="tracking-reference"
+                    name="reference"
+                    placeholder="e.g. SC-2026-0001"
+                    required
+                >
+
+                <br><br>
+
+                <label for="tracking-code">
+                    Private Tracking Code *
+                </label>
+
+                <input
+                    type="text"
+                    id="tracking-code"
+                    name="trackingCode"
+                    placeholder="Enter your tracking code"
+                    required
+                >
+
+                <br><br>
+
+               <button type="submit" id="track-button">
+                    Track Report
+                </button>
+
+                <p id="tracking-error" role="alert"></p>
+
+            </form>
+
+        </section>
+
+        <section id="report-result" hidden>
+
+            <h2>Report Details</h2>
+
+            <div id="report-details">
+
+                <h3 id="detail-title"></h3>
+
+                <p>
+                    <strong>Reference Number:</strong>
+                    <span id="detail-reference"></span>
+                </p>
+
+                <p>
+                    <strong>Current Status:</strong>
+                    <span id="detail-status"></span>
+                </p>
+
+                <p>
+                    <strong>Report Category:</strong>
+                    <span id="detail-category"></span>
+                </p>
+
+                <p>
+                    <strong>MRT-3 Station:</strong>
+                    <span id="detail-station"></span>
+                </p>
+
+                <p>
+                    <strong>Specific Station Area:</strong>
+                    <span id="detail-area"></span>
+                </p>
+
+                <p>
+                    <strong>Date Observed:</strong>
+                    <span id="detail-date"></span>
+                </p>
+
+                <p>
+                    <strong>Severity:</strong>
+                    <span id="detail-severity"></span>
+                </p>
+
+                <h3>Problem Description</h3>
+
+                <p id="detail-description"></p>
+
+            </div>
+
+            <div id="status-section">
+
+                <h2>Report Status Timeline</h2>
+
+                <ol id="status-timeline">
+                    <li>Submitted</li>
+                    <li>Received</li>
+                    <li>Under Review</li>
+                    <li>Assigned</li>
+                    <li>In Progress</li>
+                    <li>Resolved</li>
+                    <li>Closed</li>
+                </ol>
+
+                <p id="status-note">
+                    Report progress will appear here.
+                </p>
+
+            </div>
+
+            <div id="report-activity">
+
+                <h2>Report Activity History</h2>
+
+                <p>
+                    View the recorded status changes
+                    for your submitted report.
+                </p>
+
+                <ol id="report-history">
+                </ol>
+
+            </div>
+
+            <div id="report-updates">
+
+                <h2>Report Updates</h2>
+
+                <p id="update-message">
+                    No additional updates are available.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="track-actions">
+
+            <a href="index.html">Back to Home</a>
+
+            <a href="report.html">Report Another Issue</a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <h3>StationCare</h3>
+
+        <p>Report. Track. Improve.</p>
+
+        <p>
+            StationCare is an academic prototype
+            and not an official MRT-3 reporting service.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
