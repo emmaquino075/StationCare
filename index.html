@@ -107,35 +107,40 @@
 
 
         <!-- 5. REPORT STATISTICS -->
+        
         <section id="statistics">
+        
             <h2>Report Statistics</h2>
-
+        
             <p>
-                View an overview of reports submitted
-                through StationCare.
+                View an overview of demonstration reports
+                submitted through StationCare.
             </p>
-
+        
             <div>
+        
                 <article>
                     <h3>Reports Submitted</h3>
-                    <p>--</p>
+                    <p id="home-reports-total">0</p>
                 </article>
-
+        
                 <article>
                     <h3>Under Review</h3>
-                    <p>--</p>
+                    <p id="home-reports-review">0</p>
                 </article>
-
+        
                 <article>
                     <h3>Resolved Reports</h3>
-                    <p>--</p>
+                    <p id="home-reports-resolved">0</p>
                 </article>
+        
             </div>
-
-            <p>
-                Statistics will be displayed when
-                report data becomes available.
+        
+            <p id="home-stats-note">
+                These statistics reflect demonstration reports
+                saved in this browser only.
             </p>
+        
         </section>
 
 
@@ -232,6 +237,49 @@
             A Web Development Citizen Reporting Website.
         </p>
     </footer>
+
 <script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const total = document.getElementById("home-reports-total");
+    const review = document.getElementById("home-reports-review");
+    const resolved = document.getElementById("home-reports-resolved");
+    const note = document.getElementById("home-stats-note");
+
+    try {
+        const savedReports = JSON.parse(
+            localStorage.getItem("stationcareReports") || "[]"
+        );
+
+        if (!Array.isArray(savedReports)) {
+            throw new Error("Invalid report data");
+        }
+
+        const reports = savedReports.filter(function (report) {
+            return report && typeof report === "object";
+        });
+
+        total.textContent = reports.length;
+
+        review.textContent = reports.filter(function (report) {
+            return report.status === "Under Review";
+        }).length;
+
+        resolved.textContent = reports.filter(function (report) {
+            return report.status === "Resolved";
+        }).length;
+
+    } catch (error) {
+        total.textContent = "—";
+        review.textContent = "—";
+        resolved.textContent = "—";
+
+        note.textContent =
+            "Unable to load demonstration statistics in this browser.";
+    }
+});
+</script>
+
 </body>
 </html>
