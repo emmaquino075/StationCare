@@ -37,6 +37,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const fullname = document.getElementById("fullname");
     const email = document.getElementById("email");
 
+	
+		const captchaQuestion = document.getElementById("captcha-question");
+		const captchaAnswer = document.getElementById("captcha-answer");
+		
+		const captchaFirstNumber = Math.floor(Math.random() * 8) + 2;
+		const captchaSecondNumber = Math.floor(Math.random() * 8) + 2;
+		
+		captchaQuestion.textContent =
+		    `Anti-Spam Verification: What is ${captchaFirstNumber} + ${captchaSecondNumber}?`;
+
+
     const now = new Date();
 
     const today = [
@@ -173,7 +184,17 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        
+					if (
+					    captchaAnswer.value.trim() === "" ||
+					    Number(captchaAnswer.value) !== captchaFirstNumber + captchaSecondNumber
+					) {
+					    showError(
+					        "Please solve the anti-spam verification question correctly.",
+					        captchaAnswer
+					    );
+					    return;
+					}
+		
         const nextNumber = Number(
             localStorage.getItem("stationcareCounter") || "1"
         );
