@@ -2818,3 +2818,33 @@ footer nav a:hover {
 #admin-logout:hover {
     background-color: #16348F;
 }
+
+.captcha-box {
+    background-color: #EAF1FB;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.captcha-box label {
+    display: block;
+    font-weight: 600;
+    color: #1E40AF;
+    margin-bottom: 12px;
+}
+
+.captcha-box input {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    padding: 10px;
+    border: 1px solid #94A3B8;
+    border-radius: 6px;
+}
+
+.captcha-box p {
+    font-size: 14px;
+    color: #475569;
+    margin-top: 10px;
+}
