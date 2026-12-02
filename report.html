@@ -227,8 +227,24 @@
             I agree to the Privacy Policy.
         </label>
 
-        <p>CAPTCHA / Anti-Spam Verification
-           (To be implemented)</p>
+        
+      <div class="captcha-box">
+          <label for="captcha-answer" id="captcha-question">
+              Anti-Spam Verification
+          </label>
+      
+          <input
+              type="number"
+              id="captcha-answer"
+              name="captcha-answer"
+              inputmode="numeric"
+              placeholder="Enter your answer"
+              required
+    >
+
+    <p>Please solve the question above before submitting.</p>
+</div>
+
 
         <!-- Error messages appear here later -->
         <div id="error-message"></div>
